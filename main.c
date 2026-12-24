@@ -3,24 +3,55 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 16:43:40 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/24 09:35:02 by ottouije         ###   ########.fr       */
+/*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
+/*   Updated: 2026/12/24 20:26:53 by cfaris           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	*read_from_in(int argc, char **argv, int *size)
+int	ft_error(void)
 {
-	int	start;
-	int	*arr;
+	write(2, "Error\n", 6);
+	return (1);
+}
 
-	start = check_flags(argc, argv);
+// static int	the_push(t_args *args, t_stack *a)
+// {
+// 	float	diso;
+// 	int		mode;
+
+// 	mode = 0;
+// 	diso = compute_disorder(a);
+// 	if (args->bench == 0 || args->strategy == 0)
+// 	{
+// 		if (diso < 0.2)
+// 			mode = 1;
+// 		else if (diso < 0.5)
+// 			mode = 2;
+// 		else
+// 			mode = 3;
+// 	}
+// 	if (args->strategy == 1)
+// 		simple_algo();
+// 	else if (args->strategy == 2)
+// 		medium_algo();
+// 	else if (args->strategy == 3)
+// 		complex_algo();
+//}
+
+static int	*parsing(int ac, char **av, t_args *args, int *size)
+{
+	int		start;
+	int		*arr;
+
+	start = 0;
+	start = parse_flags(ac, av, &args->strategy, &args->bench);
 	if (start == -1)
 		return (NULL);
-	arr = get_numbers(argc, argv, size, start);
+	arr = get_numbers(ac, av, size, start);
 	if (!arr)
 		return (NULL);
 	if (has_duplicates(arr, *size))
@@ -31,27 +62,17 @@ static int	*read_from_in(int argc, char **argv, int *size)
 	return (arr);
 }
 
-// static void	print_stack(t_stack *a)
-// {
-// 	t_node	*node;
-
-// 	node = (*a).head;
-// 	while (node)
-// 	{
-// 		printf("%d\n", node->value);
-// 		node = node->next;
-// 	}
-// }
-
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
+	t_args	args;
+	t_stack	a;
 	int		size;
 	int		*arr;
-	t_stack	a;
+    // int     ret;
 
-	if (argc < 2)
+	if (ac < 2)
 		return (0);
-	arr = read_from_in(argc, argv, &size);
+	arr = parsing(ac, av, &args, &size);
 	if (!arr || do_stack(&a, arr, size) == 0)
 	{
 		free(arr);
@@ -59,5 +80,9 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	free(arr);
-	return (0);
+    // ret = the_push(&args, &a);
+    free_all(&a);
+    // if(!ret)
+    //     return(ft_error());
+    return (0);
 }

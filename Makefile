@@ -1,42 +1,33 @@
 NAME = push_swap
-BONUS_NAME = checker
-
+ 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-
-SRCS = has_duplicates.c\
-	   is_valid_num.c\
-	   parse_args.c\
-	   add_back.c\
-	   do_stack.c\
-	   free_all.c\
-	   new_node.c\
-	   ft_atoi.c\
-	   ft_strcmp.c\
-	   ft_memcpy.c \
-	   check_flags.c\
-	   main.c
-		
-
+ 
+SRCS = main.c \
+	   Bench_marck.c \
+	   Parse_args.c \
+	   Is_valid_num.c \
+	   Ft_utils.c \
+	   Linked_list.c \
+	   Disorder.c
+ 
 OBJS = $(SRCS:.c=.o)
-
-
+ 
 all: $(NAME)
-
+ 
 $(NAME): $(OBJS)
-		$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
-
-
-%.o: %.c
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+ 
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
-
-
+ 
 clean:
-	rm -f $(OBJS) $(BONUS_OBJS)
-
+	rm -f $(OBJS)
+ 
 fclean: clean
 	rm -f $(NAME) $(BONUS_NAME)
-
+ 
 re: fclean all
-
-.PHONY: all clean fclean re 
+ 
+.PHONY: all clean fclean re
+ 

@@ -1,19 +1,13 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 16:43:27 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/24 09:40:24 by ottouije         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h> //remove before push
+# define ADAPTIVE 0
+# define SIMPLE 1
+# define MEDIUM 2
+# define COMPLEX 3
+
+# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -24,24 +18,33 @@ typedef struct s_node
 	struct s_node	*next;
 }					t_node;
 
-typedef struct p_stack
+typedef struct s_stack
 {
-	t_node			*head;
-	int				size;
-}					t_stack;
+	t_node	*head;
+	int		size;
+}			t_stack;
 
-int					is_valid_num(char *str);
-int					has_duplicates(int *arr, int size);
-int					count_num(int argc, char **argv, int start);
-int					process_args(char *argv, int *arr, int *index);
-int					*get_numbers(int argc, char **argv, int *size, int start);
-int					check_flags(int argc, char **argv);
-t_node				*new_node(int value);
-void				add_back(t_stack *stack, t_node *node);
-int					do_stack(t_stack *a, int *arr, int size);
-void				free_all(t_stack *stack);
-void				*ft_memcpy(void *dest, const void *src, size_t n);
-int					ft_atoi(const char *nptr);
-int					ft_strcmp(const char *s1, const char *s2);
+typedef struct s_args
+{
+	int	strategy;
+	int	bench;
+}		t_args;
+
+int		parse_flags(int ac, char **av, int *strategy, int *bench);
+int		count_num(int argc, char **argv, int start);
+char	*return_str(char *argv, int *i);
+int		process_args(char *argv, int *arr, int *index);
+int		*get_numbers(int argc, char **argv, int *size, int start);
+int		is_valid_num(char *str);
+int		ft_atoi(const char *nptr);
+void	*ft_memcpy(void *dest, const void *src, size_t n);
+int		has_duplicates(int *arr, int size);
+float	compute_disorder(t_stack *a);
+int		ft_strcmp(char *a, char *b);
+void	free_all(t_stack *stack);
+t_node	*new_node(int value);
+void	add_back(t_stack *stack, t_node *node);
+int		do_stack(t_stack *a, int *arr, int size);
+int		ft_error(void);
 
 #endif

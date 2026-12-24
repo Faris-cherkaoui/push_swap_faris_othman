@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*   Ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.42.fr>          +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/15 08:54:55 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/18 17:33:40 by ottouije         ###   ########.fr       */
+/*   Created: 2026/12/23 13:03:01 by cfaris            #+#    #+#             */
+/*   Updated: 2026/12/24 20:26:42 by cfaris           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	ft_atoi(const char *nptr)
 {
 	int	i;
 	int	signe;
-	int	result;
+	long	result;
 
 	i = 0;
 	signe = 1;
@@ -34,5 +34,52 @@ int	ft_atoi(const char *nptr)
 		result = result * 10 + nptr[i] - '0';
 		i++;
 	}
-	return (result * signe);
+	return ((int)result * signe);
+}
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	size_t				i;
+	unsigned char		*p;
+	const unsigned char	*f;
+    f = (const unsigned char *)src;
+
+	i = 0;
+	p = (unsigned char *)dest;
+	while (i < n)
+	{
+		p[i] = f[i];
+		i++;
+	}
+	return (dest);
+}
+
+int	has_duplicates(int *arr, int size)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
+		{
+			if (arr[i] == arr[j])
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
+
+int	ft_strcmp(char *a, char *b)
+{
+	int	i;
+
+	i = 0;
+	while (a[i] && a[i] == b[i])
+		i++;
+	return (a[i] - b[i]);
 }
