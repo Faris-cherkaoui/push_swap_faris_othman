@@ -14,8 +14,9 @@ SRCS = main.c \
 	   op_push.c\
 	   op_rotate.c\
 	   op_reverse_rotate.c\
-	   simple_algo.c \
-	   rank.c
+	   algo_simple.c \
+	   algo_utils.c \
+	   algo_medium.c 
  
 OBJS = $(SRCS:.c=.o)
  

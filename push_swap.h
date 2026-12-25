@@ -60,5 +60,9 @@ int					find_rank(t_stack *a, int rank);
 int					is_sorted(t_stack *a);
 void				move(t_stack *a, int rank);
 void				simple_sort(t_stack *a, t_stack *b);
+void				medium_algo(t_stack *a, t_stack *b);
+int					find_max(t_stack *b);
+int					find_pos(t_stack *b, int max);
+int					racine(int nb);
 
 #endif
