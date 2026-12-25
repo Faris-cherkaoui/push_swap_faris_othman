@@ -9,7 +9,13 @@ SRCS = main.c \
 	   Is_valid_num.c \
 	   Ft_utils.c \
 	   Linked_list.c \
-	   Disorder.c
+	   Disorder.c \
+	   op_swap.c\
+	   op_push.c\
+	   op_rotate.c\
+	   op_reverse_rotate.c\
+	   simple_algo.c \
+	   rank.c
  
 OBJS = $(SRCS:.c=.o)
  
