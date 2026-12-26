@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:43:42 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/24 21:31:35 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:01:03 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,22 +29,31 @@ int	rotate(t_stack *stack)
 	return (1);
 }
 
-void	ra(t_stack *a)
+void	ra(t_stack *a, t_bench *bench)
 {
 	if (rotate(a))
+	{
 		write(1, "ra\n", 3);
+		bench->count[RA]++;
+	}
 }
 
-void	rb(t_stack *b)
+void	rb(t_stack *b, t_bench *bench)
 {
 	if (rotate(b))
+	{
 		write(1, "rb\n", 3);
+		bench->count[RB]++;
+	}
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
 	if (!a || !b || a->size < 2 || b->size < 2)
 		return ;
 	if (rotate(a) && rotate(b))
+	{
 		write(1, "rr\n", 3);
+		bench->count[RR]++;
+	}
 }

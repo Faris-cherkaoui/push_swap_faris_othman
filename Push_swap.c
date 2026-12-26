@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 14:44:51 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 18:03:49 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,14 @@ int	ft_error(void)
 	return (1);
 }
 
-static void	the_push(t_args *args, t_stack *a, t_stack *b)
+static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 {
 	float	diso;
 	int		mode;
 
-	mode = 0;
+	mode = args->strategy;
 	diso = compute_disorder(a);
-	if (args->bench == 0 || args->strategy == 0)
+	if (mode == ADAPTIVE)
 	{
 		if (diso < 0.2)
 			mode = 1;
@@ -34,12 +34,12 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b)
 		else
 			mode = 3;
 	}
-	if (args->strategy == 1)
-		simple_sort(a, b);
-	else if (args->strategy == 2)
-		medium_algo(a, b);
-	else if (args->strategy == 3)
-		radix_sort(a, b);
+	if (mode == SIMPLE)
+		simple_sort(a, b, bench);
+	else if (mode == MEDIUM)
+		medium_algo(a, b, bench);
+	else
+		radix_sort(a, b, bench);
 }
 
 static int	*parsing(int ac, char **av, t_args *args, int *size)
@@ -67,6 +67,7 @@ int	main(int ac, char **av)
 	t_args	args;
 	t_stack	a;
 	t_stack b;
+	t_bench bench;
 	int		size;
 	int		*arr;
 	
@@ -80,12 +81,14 @@ int	main(int ac, char **av)
 		free(arr);
 		return(ft_error());
 	}
+	init_bench(&bench, args.bench, args.strategy, compute_disorder(&a));
 	if(a.size == 3)
-		sort_three(&a);
+		sort_three(&a, &bench);
 	else if(a.size == 5)
-		sort_five(&a, &b);
+		sort_five(&a, &b, &bench);
 	else
-    	the_push(&args, &a, &b);
+    	the_push(&args, &a, &b, &bench);
+	print_bench(&bench);
 	free_all(&a);
 	free(arr);
     return (0);

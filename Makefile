@@ -10,18 +10,21 @@ SRCS = Push_swap.c \
 	   pars_ft_utils.c \
 	   pars_linked_list.c \
 	   pars_disorder.c \
-	   op_swap.c\
-	   op_push.c\
-	   op_rotate.c\
-	   op_reverse_rotate.c\
+	   o_swap.c\
+	   o_push.c\
+	   o_rotate.c\
+	   o_reverse_rotate.c\
 	   algo_simple.c \
 	   algo_utils.c \
 	   algo_medium.c \
 	   algo_complex.c \
-	   three_five.c
+	   three_five.c \
+	   ft_putstr_fd.c \
+	   ft_putnbr.c \
+	   bench.c
  
 OBJS = $(SRCS:.c=.o)
- 
+
 all: $(NAME)
  
 $(NAME): $(OBJS)

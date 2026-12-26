@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 18:06:57 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 14:50:38 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:04:42 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	get_max_bits(int size)
 	return (bits);
 }
 
-static void	radix_pass(t_stack *a, t_stack *b, int bit)
+static void	radix_pass(t_stack *a, t_stack *b, int bit, t_bench *bench)
 {
 	int	num;
 	int	i;
@@ -37,16 +37,16 @@ static void	radix_pass(t_stack *a, t_stack *b, int bit)
 	while (i < num)
 	{
 		if (((a->head->rank >> bit) & 1) == 0)
-			pb(a, b);
+			pb(a, b, bench);
 		else
-			ra(a);
+			ra(a, bench);
 		i++;
 	}
 	while (b->size > 0)
-		pa(a, b);
+		pa(a, b, bench);
 }
 
-void	radix_sort(t_stack *a, t_stack *b)
+void	radix_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	max_bits;
 	int	bit;
@@ -58,7 +58,7 @@ void	radix_sort(t_stack *a, t_stack *b)
 		return ;
 	while (bit < max_bits)
 	{
-		radix_pass(a, b, bit);
+		radix_pass(a, b, bit, bench);
 		bit++;
 	}
 }

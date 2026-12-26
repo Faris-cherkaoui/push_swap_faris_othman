@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:28:14 by haelkhad          #+#    #+#             */
-/*   Updated: 2026/12/24 21:21:15 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 15:54:18 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,17 +27,26 @@ int	swap(t_stack *stack)
 	return (1);
 }
 
-void	op_swap(t_stack *a, t_stack *b)
+void	op_swap(t_stack *a, t_stack *b, t_bench *bench)
 {
-	int	sa;
-	int	sb;
+	int	did_a;
+	int	did_b;
 
-	sa = swap(a);
-	sb = swap(b);
-	if (sa && sb)
+	did_a = swap(a);
+	did_b = swap(b);
+	if (did_a && did_b)
+	{
 		write(1, "ss\n", 3);
-	else if (sa)
+		bench->count[SS]++;
+	}
+	else if (did_a)
+	{
 		write(1, "sa\n", 3);
-	else if (sb)
+		bench->count[SA]++;
+	}
+	else if (did_b)
+	{
 		write(1, "sb\n", 3);
+		bench->count[SB]++;
+	}
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   simple_algo.c                                      :+:      :+:    :+:   */
+/*   algo_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/24 21:32:04 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 16:06:48 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	find_rank(t_stack *a, int rank)
 	return (index);
 }
 
-void	move(t_stack *a, int rank)
+void	move(t_stack *a, int rank, t_bench *bench)
 {
 	int	index;
 
@@ -52,7 +52,7 @@ void	move(t_stack *a, int rank)
 	{
 		while (index > 0)
 		{
-			ra(a);
+			ra(a, bench);
 			index--;
 		}
 	}
@@ -60,13 +60,13 @@ void	move(t_stack *a, int rank)
 	{
 		while (index < a->size)
 		{
-			rra(a);
+			rra(a, bench);
 			index++;
 		}
 	}
 }
 
-void	simple_sort(t_stack *a, t_stack *b)
+void	simple_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	rank;
 
@@ -76,12 +76,12 @@ void	simple_sort(t_stack *a, t_stack *b)
 	rank = 0;
 	while (a->size > 0)
 	{
-		move(a, rank);
-		pb(a, b);
+		move(a, rank, bench);
+		pb(a, b, bench);
 		rank++;
 	}
 	while (b->size > 0)
 	{
-		pa(a, b);
+		pa(a, b, bench);
 	}
 }
