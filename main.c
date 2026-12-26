@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/25 16:40:36 by cfaris           ###   ########.fr       */
+/*   Updated: 2026/12/26 14:10:00 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b)
 		simple_sort(a, b);
 	else if (args->strategy == 2)
 		medium_algo(a, b);
-	// else if (args->strategy == 3)
-	// 	complex_algo();
+	else if (args->strategy == 3)
+		// radix_sort(a, b);
 }
 
 static int	*parsing(int ac, char **av, t_args *args, int *size)
@@ -63,19 +63,6 @@ static int	*parsing(int ac, char **av, t_args *args, int *size)
 }
 
 
-// void print(t_stack *a)
-// {
-// 	t_node *node;
-// 	node = a->head;
-
-// 	while(node)
-// 	{
-// 		printf("%d\n", node->value);
-// 		node = node->next;
-// 	}
-// }
-//just for test
-
 
 int	main(int ac, char **av)
 {
@@ -93,12 +80,18 @@ int	main(int ac, char **av)
 	if (!arr || do_stack(&a, arr, size) == 0)
 	{
 		free(arr);
-		write(2, "Error\n", 6);
-		return (1);
+		// write(2, "Error\n", 6);
+		// return (1);
+		ft_error();
 	}
-	free(arr);
-    the_push(&args, &a, &b);
+	if(a.size == 3)
+		sort_three(&a);
+	else if(a.size == 5)
+		sort_five(&a, &b);
+	else
+    	the_push(&args, &a, &b);
 	print(&a);
 	free_all(&a);
+	free(arr);
     return (0);
 }

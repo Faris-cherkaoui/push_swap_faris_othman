@@ -64,5 +64,9 @@ void				medium_algo(t_stack *a, t_stack *b);
 int					find_max(t_stack *b);
 int					find_pos(t_stack *b, int max);
 int					racine(int nb);
+void				sort_three(t_stack *a);
+void				sort_five(t_stack *a, t_stack *b);
+int					min(t_stack *a, int rank);
+void				move_min(t_stack *a, int index);
 
 #endif
