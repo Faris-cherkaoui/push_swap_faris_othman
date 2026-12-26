@@ -6,7 +6,7 @@
 /*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/25 16:40:36 by cfaris           ###   ########.fr       */
+/*   Updated: 2026/12/25 17:05:09 by cfaris           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,20 +63,6 @@ static int	*parsing(int ac, char **av, t_args *args, int *size)
 }
 
 
-// void print(t_stack *a)
-// {
-// 	t_node *node;
-// 	node = a->head;
-
-// 	while(node)
-// 	{
-// 		printf("%d\n", node->value);
-// 		node = node->next;
-// 	}
-// }
-//just for test
-
-
 int	main(int ac, char **av)
 {
 	t_args	args;
@@ -98,7 +84,6 @@ int	main(int ac, char **av)
 	}
 	free(arr);
     the_push(&args, &a, &b);
-	print(&a);
 	free_all(&a);
     return (0);
 }
