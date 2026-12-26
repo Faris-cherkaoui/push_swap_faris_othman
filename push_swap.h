@@ -68,5 +68,6 @@ void				sort_three(t_stack *a);
 void				sort_five(t_stack *a, t_stack *b);
 int					min(t_stack *a, int rank);
 void				move_min(t_stack *a, int index);
+void				radix_sort(t_stack *a, t_stack *b);
 
 #endif

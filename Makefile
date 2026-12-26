@@ -3,13 +3,13 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
  
-SRCS = main.c \
-	   Bench_marck.c \
-	   Parse_args.c \
-	   Is_valid_num.c \
-	   Ft_utils.c \
-	   Linked_list.c \
-	   Disorder.c \
+SRCS = Push_swap.c \
+	   pars_bench_marck.c \
+	   pars_args.c \
+	   pars_is_valid_num.c \
+	   pars_ft_utils.c \
+	   pars_linked_list.c \
+	   pars_disorder.c \
 	   op_swap.c\
 	   op_push.c\
 	   op_rotate.c\
@@ -17,6 +17,7 @@ SRCS = main.c \
 	   algo_simple.c \
 	   algo_utils.c \
 	   algo_medium.c \
+	   algo_complex.c \
 	   three_five.c
  
 OBJS = $(SRCS:.c=.o)
@@ -38,4 +39,3 @@ fclean: clean
 re: fclean all
  
 .PHONY: all clean fclean re
- 

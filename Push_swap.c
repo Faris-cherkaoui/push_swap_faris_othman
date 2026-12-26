@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   Push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 14:10:00 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/26 14:44:51 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b)
 	else if (args->strategy == 2)
 		medium_algo(a, b);
 	else if (args->strategy == 3)
-		// radix_sort(a, b);
+		radix_sort(a, b);
 }
 
 static int	*parsing(int ac, char **av, t_args *args, int *size)
@@ -62,8 +62,6 @@ static int	*parsing(int ac, char **av, t_args *args, int *size)
 	return (arr);
 }
 
-
-
 int	main(int ac, char **av)
 {
 	t_args	args;
@@ -80,9 +78,7 @@ int	main(int ac, char **av)
 	if (!arr || do_stack(&a, arr, size) == 0)
 	{
 		free(arr);
-		// write(2, "Error\n", 6);
-		// return (1);
-		ft_error();
+		return(ft_error());
 	}
 	if(a.size == 3)
 		sort_three(&a);
@@ -90,7 +86,6 @@ int	main(int ac, char **av)
 		sort_five(&a, &b);
 	else
     	the_push(&args, &a, &b);
-	print(&a);
 	free_all(&a);
 	free(arr);
     return (0);
