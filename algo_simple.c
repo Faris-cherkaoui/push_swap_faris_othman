@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/26 16:06:48 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/29 14:16:43 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,23 @@ int	is_sorted(t_stack *a)
 		node = node->next;
 	}
 	return (1);
+}
+
+void	sort_three(t_stack *a, t_bench *bench)
+{
+	t_node	*node;
+
+	node = a->head;
+	if (!node)
+		return ;
+	if ((a->head->value > a->head->next->value)
+		&& (a->head->value > a->head->next->next->value))
+		ra(a, bench);
+	else if (a->head->value < a->head->next->value
+		&& a->head->next->value > a->head->next->next->value)
+		rra(a, bench);
+	if (a->head->value > a->head->next->value)
+		op_swap(a, NULL, bench);
 }
 
 int	find_rank(t_stack *a, int rank)
@@ -48,7 +65,7 @@ void	move(t_stack *a, int rank, t_bench *bench)
 	int	index;
 
 	index = find_rank(a, rank);
-	if (index < a->size / 2)
+	if (index <= a->size / 2)
 	{
 		while (index > 0)
 		{
@@ -72,16 +89,17 @@ void	simple_sort(t_stack *a, t_stack *b, t_bench *bench)
 
 	if (is_sorted(a))
 		return ;
-	assign_rank(a);
 	rank = 0;
-	while (a->size > 0)
+	while (a->size > 3)
 	{
 		move(a, rank, bench);
 		pb(a, b, bench);
 		rank++;
 	}
+	if (a->size == 3)
+		sort_three(a, bench);
+	else
+		swap(a);
 	while (b->size > 0)
-	{
 		pa(a, b, bench);
-	}
 }

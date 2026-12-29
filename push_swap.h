@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/27 16:15:01 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/29 14:14:02 by ottouije         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -7,6 +18,10 @@
 # define MEDIUM 2
 # define COMPLEX 3
 
+# define INT_MAX 2147483647
+# define INT_MIN -2147483648
+
+# include "get_next_line.h"
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
@@ -65,7 +80,6 @@ void				free_all(t_stack *stack);
 t_node				*new_node(int value);
 void				add_back(t_stack *stack, t_node *node);
 int					do_stack(t_stack *a, int *arr, int size);
-int					ft_error(void);
 void				assign_rank(t_stack *a);
 void				op_swap(t_stack *a, t_stack *b, t_bench *bench);
 void				pa(t_stack *a, t_stack *b, t_bench *bench);
@@ -78,22 +92,26 @@ void				rrb(t_stack *b, t_bench *bench);
 void				rrr(t_stack *a, t_stack *b, t_bench *bench);
 int					find_rank(t_stack *a, int rank);
 int					is_sorted(t_stack *a);
-void	move(t_stack *a, int rank, t_bench *bench);
-void	simple_sort(t_stack *a, t_stack *b, t_bench *bench);
-void	medium_algo(t_stack *a, t_stack *b, t_bench *bench);
+void				move(t_stack *a, int rank, t_bench *bench);
+void				simple_sort(t_stack *a, t_stack *b, t_bench *bench);
+void				medium_algo(t_stack *a, t_stack *b, t_bench *bench);
 int					find_max(t_stack *b);
 int					find_pos(t_stack *b, int max);
 int					racine(int nb);
-void	sort_three(t_stack *a, t_bench *bench);
-void	sort_five(t_stack *a, t_stack *b, t_bench *bench);
-int					min(t_stack *a, int rank);
-void	move_min(t_stack *a, int index, t_bench *bench);
-void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
-void	ft_putnbr(int n);
-void	ft_putstr_fd(char *s, int fd);
-void print_bench(t_bench *bench);
-void	init_bench(t_bench *bench, int args_bench, int args_strategy, float dis);
-
-
+void				sort_three(t_stack *a, t_bench *bench);
+// void				sort_five(t_stack *a, t_stack *b, t_bench *bench);
+// int					three_five(t_stack *a, t_bench *bench);
+// int					min(t_stack *a, int rank);
+// void				move_min(t_stack *a, int index, t_bench *bench);
+void				radix_sort(t_stack *a, t_stack *b, t_bench *bench);
+void				ft_putnbr(int n);
+void				ft_putstr_fd(char *s, int fd);
+void				print_bench(t_bench *bench);
+void				init_bench(t_bench *bench, int args_bench,
+						int args_strategy, float dis);
+int					rrotate(t_stack *stack);
+int					push(t_stack *src, t_stack *dst);
+int					rotate(t_stack *stack);
+int					swap(t_stack *stack);
 
 #endif

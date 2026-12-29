@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:17:17 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 16:06:16 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:25:22 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,6 @@ void	medium_algo(t_stack *a, t_stack *b, t_bench *bench)
 {
 	if (a->size <= 1 || is_sorted(a))
 		return ;
-	assign_rank(a);
 	push_tob(a, b, chunks(a), bench);
 	push_toa(a, b, bench);
 }

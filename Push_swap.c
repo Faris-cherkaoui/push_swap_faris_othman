@@ -6,17 +6,11 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 18:03:49 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:28:48 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	ft_error(void)
-{
-	write(2, "Error\n", 6);
-	return (1);
-}
 
 static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 {
@@ -34,7 +28,7 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 		else
 			mode = 3;
 	}
-	if (mode == SIMPLE)
+	if (a->size <= 5 || mode == SIMPLE)
 		simple_sort(a, b, bench);
 	else if (mode == MEDIUM)
 		medium_algo(a, b, bench);
@@ -44,8 +38,8 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 
 static int	*parsing(int ac, char **av, t_args *args, int *size)
 {
-	int		start;
-	int		*arr;
+	int	start;
+	int	*arr;
 
 	start = 0;
 	start = parse_flags(ac, av, &args->strategy, &args->bench);
@@ -62,15 +56,23 @@ static int	*parsing(int ac, char **av, t_args *args, int *size)
 	return (arr);
 }
 
+static void	sort(t_args *args, t_stack *a, t_stack *b)
+{
+	t_bench	bench;
+
+	init_bench(&bench, args->bench, args->strategy, compute_disorder(a));
+	the_push(args, a, b, &bench);
+	print_bench(&bench);
+}
+
 int	main(int ac, char **av)
 {
 	t_args	args;
 	t_stack	a;
-	t_stack b;
-	t_bench bench;
+	t_stack	b;
 	int		size;
 	int		*arr;
-	
+
 	b.head = NULL;
 	b.size = 0;
 	if (ac < 2)
@@ -79,17 +81,12 @@ int	main(int ac, char **av)
 	if (!arr || do_stack(&a, arr, size) == 0)
 	{
 		free(arr);
-		return(ft_error());
+		write(2, "Error\n", 6);
+		return (1);
 	}
-	init_bench(&bench, args.bench, args.strategy, compute_disorder(&a));
-	if(a.size == 3)
-		sort_three(&a, &bench);
-	else if(a.size == 5)
-		sort_five(&a, &b, &bench);
-	else
-    	the_push(&args, &a, &b, &bench);
-	print_bench(&bench);
+	assign_rank(&a);
+	sort(&args, &a, &b);
 	free_all(&a);
 	free(arr);
-    return (0);
+	return (0);
 }

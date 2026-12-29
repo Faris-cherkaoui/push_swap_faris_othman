@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Parse_args.c                                       :+:      :+:    :+:   */
+/*   pars_args.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:30:52 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/24 18:51:06 by cfaris           ###   ########.fr       */
+/*   Updated: 2026/12/29 17:34:19 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,18 @@ int	count_num(int argc, char **argv, int start)
 	return (counter);
 }
 
+static int	nothing_infun(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] == ' ')
+		i++;
+	if (str[i] == '\0')
+		return (1);
+	return (0);
+}
+
 char	*return_str(char *argv, int *i)
 {
 	int		start;
@@ -56,11 +68,11 @@ int	process_args(char *argv, int *arr, int *index)
 	char	*str;
 
 	i = 0;
+	if (nothing_infun(argv))
+		return (-1);
 	while (argv[i])
 	{
-		while (argv[i] == ' ')
-			i++;
-		if (argv[i] == '\0')
+		if (nothing_infun(argv))
 			break ;
 		str = return_str(argv, &i);
 		if (!str)

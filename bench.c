@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/27 15:18:16 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/27 16:50:49 by ottouije         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	init_bench(t_bench *bench, int args_bench, int args_strategy, float dis)
@@ -49,7 +61,6 @@ static void	print_counts(t_bench *bench)
 	write(2, "\n", 1);
 }
 
-
 static void	print_strategy(t_bench *bench)
 {
 	if (bench->mode == SIMPLE)
@@ -69,19 +80,20 @@ static void	print_strategy(t_bench *bench)
 	}
 }
 
-void print_bench(t_bench *bench)
+void	print_bench(t_bench *bench)
 {
+	int	vn;
 
-    if(bench->bench_sit == 0)
-        return;
-    int vn = bench->disorder * 10000;
-    ft_putstr_fd("[bench] disorder: ", 2);
-    ft_putnbr(vn / 100);
-    write(2, ".", 1);
-    if(vn % 100 < 10)
-        ft_putnbr(0);
-    ft_putnbr(vn % 100);
-    write(2, "%\n", 2);
-    print_strategy(bench);
-    print_counts(bench);
+	vn = bench->disorder * 10000;
+	if (bench->bench_sit == 0)
+		return ;
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr(vn / 100);
+	write(2, ".", 1);
+	if (vn % 100 < 10)
+		ft_putnbr(0);
+	ft_putnbr(vn % 100);
+	write(2, "%\n", 2);
+	print_strategy(bench);
+	print_counts(bench);
 }

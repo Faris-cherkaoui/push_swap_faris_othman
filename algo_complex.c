@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 18:06:57 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 16:04:42 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:25:41 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,7 @@ void	radix_sort(t_stack *a, t_stack *b, t_bench *bench)
 
 	bit = 0;
 	max_bits = get_max_bits(a->size);
-	assign_rank(a);
-	if (is_sorted(a) == 1)
+	if (is_sorted(a))
 		return ;
 	while (bit < max_bits)
 	{

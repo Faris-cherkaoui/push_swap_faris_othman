@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putnbr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/27 16:08:15 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/27 16:08:31 by ottouije         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-static void ft_putchar(char c)
+static void	ft_putchar(char c)
 {
-    write(2, &c, 1);
+	write(2, &c, 1);
 }
 
 void	ft_putnbr(int n)

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Linked_list.c                                      :+:      :+:    :+:   */
+/*   pars_linked_list.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:30:59 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/24 20:00:46 by cfaris           ###   ########.fr       */
+/*   Updated: 2026/12/29 16:43:15 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ void	add_back(t_stack *stack, t_node *node)
 
 int	do_stack(t_stack *a, int *arr, int size)
 {
-	t_node	*node;
 	int		i;
+	t_node	*node;
 
 	i = 0;
 	a->head = NULL;
