@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/26 18:03:49 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/27 20:38:04 by cfaris           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,9 @@ int	main(int ac, char **av)
 		return(ft_error());
 	}
 	init_bench(&bench, args.bench, args.strategy, compute_disorder(&a));
-	if(a.size == 3)
+	if(a.size == 3)//Any selector flag should work regardless of input size or disorder
 		sort_three(&a, &bench);
-	else if(a.size == 5)
+	else if(a.size == 5)//Any selector flag should work regardless of input size or disorder
 		sort_five(&a, &b, &bench);
 	else
     	the_push(&args, &a, &b, &bench);

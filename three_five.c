@@ -56,6 +56,8 @@ void	move_min(t_stack *a, int index, t_bench *bench)
 
 void	sort_five(t_stack *a, t_stack *b, t_bench *bench)
 {
+	if (is_sorted(a))// ma kanetch
+		return ;
 	assign_rank(a);
 	int i = 0;
 	while (i < 2)
