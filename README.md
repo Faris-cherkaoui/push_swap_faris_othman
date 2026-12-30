@@ -139,4 +139,4 @@ We used an AI assistant (Claude) for the following tasks:
 ## Contributions
 
 - **ottouije:** parsing (numbers part), simple strategy, bench_part, bonus_part(checker)
-- **cfaris:** parsing (flgas part), operations, medium and complex strategies
+- **cfaris:** parsing (flgas part), operations, medium and complex strategiesgit@vogsphere.1337.ma:vogsphere/intra-uuid-24ca8c94-20d4-48cd-80df-2661a96476a5-7865096-ottouijegit@vogsphere.1337.ma:vogsphere/intra-uuid-24ca8c94-20d4-48cd-80df-2661a96476a5-7865096-ottouije

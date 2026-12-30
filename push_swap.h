@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:15:01 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/29 14:14:02 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/29 20:51:01 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # define SIMPLE 1
 # define MEDIUM 2
 # define COMPLEX 3
+# define COUNT_ONLY 4
 
 # define INT_MAX 2147483647
 # define INT_MIN -2147483648
@@ -99,10 +100,6 @@ int					find_max(t_stack *b);
 int					find_pos(t_stack *b, int max);
 int					racine(int nb);
 void				sort_three(t_stack *a, t_bench *bench);
-// void				sort_five(t_stack *a, t_stack *b, t_bench *bench);
-// int					three_five(t_stack *a, t_bench *bench);
-// int					min(t_stack *a, int rank);
-// void				move_min(t_stack *a, int index, t_bench *bench);
 void				radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void				ft_putnbr(int n);
 void				ft_putstr_fd(char *s, int fd);
