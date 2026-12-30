@@ -6,20 +6,20 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 15:18:16 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/30 13:30:36 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:26:35 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	init_bench(t_bench *bench, int args_bench, int args_strategy, float dis)
+void	init_bench(t_bench *bench, t_args *args, float dis)
 {
 	int	i;
 
 	i = 0;
-	bench->bench_sit = args_bench;
+	bench->bench_sit = args->bench;
 	bench->disorder = dis;
-	bench->mode = args_strategy;
+	bench->mode = args->strategy;
 	while (i < 11)
 	{
 		bench->count[i] = 0;

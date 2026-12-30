@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   algo_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <cfaris@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:42:59 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/27 15:22:47 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/30 15:33:03 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	assign_rank(t_stack *a)//for simple algo
+void	assign_rank(t_stack *a)
 {
 	int		counter;
 	t_node	*node;
@@ -35,7 +35,7 @@ void	assign_rank(t_stack *a)//for simple algo
 	}
 }
 
-int	find_max(t_stack *b)//for medium algo
+int	find_max(t_stack *b)
 {
 	t_node	*node;
 	int		max;

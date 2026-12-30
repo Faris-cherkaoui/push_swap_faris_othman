@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algo_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 18:06:57 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/28 17:25:41 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/28 17:25:41 by cfaris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	radix_pass(t_stack *a, t_stack *b, int bit, t_bench *bench)
 		pa(a, b, bench);
 }
 
-void	radix_sort(t_stack *a, t_stack *b, t_bench *bench)
+void	complex_algo(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	max_bits;
 	int	bit;

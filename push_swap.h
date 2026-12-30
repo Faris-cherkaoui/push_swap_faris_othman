@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:15:01 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/29 20:51:01 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:27:25 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ typedef struct s_args
 	int				bench;
 }					t_args;
 
-int					parse_flags(int ac, char **av, int *strategy, int *bench);
+int					parse_flags(int ac, char **av, t_args *args);
 int					count_num(int argc, char **argv, int start);
 char				*return_str(char *argv, int *i);
 int					process_args(char *argv, int *arr, int *index);
@@ -100,12 +100,11 @@ int					find_max(t_stack *b);
 int					find_pos(t_stack *b, int max);
 int					racine(int nb);
 void				sort_three(t_stack *a, t_bench *bench);
-void				radix_sort(t_stack *a, t_stack *b, t_bench *bench);
+void				complex_algo(t_stack *a, t_stack *b, t_bench *bench);
 void				ft_putnbr(int n);
 void				ft_putstr_fd(char *s, int fd);
 void				print_bench(t_bench *bench);
-void				init_bench(t_bench *bench, int args_bench,
-						int args_strategy, float dis);
+void				init_bench(t_bench *bench, t_args *args, float dis);
 int					rrotate(t_stack *stack);
 int					push(t_stack *src, t_stack *dst);
 int					rotate(t_stack *stack);

@@ -40,7 +40,6 @@ make re       # rebuilds push_swap
 ```bash
 ./push_swap 8 4 1 7 3 2
 ./push_swap --complex 9 -4 7 0 2 8
-./push_swap --bench 8 4 1 7 3 2 > /dev/null    # show only the benchmark
 
 ARG=$(shuf -i 1-1000 -n 100)
 ./push_swap $ARG | ./checker $ARG            # bash
@@ -85,7 +84,7 @@ Complexity is measured in the number of push_swap operations.
 
 ### Disorder
 
-Before sorting, the program measures how unsorted the list is: the number of pairs in the wrong order divided by the total number of pairs, `n(n-1)/2`. The result is 0 for a sorted list and 1 for a reversed list.
+Before sorting, the program measures how unsorted the list is: the number of pairs in the wrong order divided by the total number of pairs, `n(n-1)/2`. The result is 0 for a sorted list and a floating number between 0 and 1.
 
 ### Simple: O(n^2)
 
@@ -118,25 +117,15 @@ A binary radix sort on the ranks. For each bit, from the least significant one, 
 ## Resources
 
 - [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)
-- [Sorting algorithms](https://en.wikipedia.org/wiki/Sorting_algorithm)
+- [Selection sort](https://en.wikipedia.org/wiki/Selection_sort)
+- [Chunk sort in push_swap](https://medium.com/@msouiyeh/not-your-typical-42network-push-swap-cc583f863a90)
 - [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
-- [Inversions, the basis of the disorder measure](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
 - [Stacks](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
-- [GNU Make manual](https://www.gnu.org/software/make/manual/)
-
 ### Use of AI
 
-We used an AI assistant (Claude) for the following tasks:
-
-- **Benchmark mode:** explaining the steps, reviewing our functions and providing corrected code for the report display.
-- **Sorting helpers:** explaining the method, reviewing our code and providing corrections.
-- **`main` function:** debugging and splitting it to follow the norm.
-- **Makefile:** organizing common, mandatory and bonus source files.
-- **Checker:** fixing compilation and linking errors.
-- **Git:** resolving a merge conflict.
-- **Testing and documentation:** test commands, a theory checklist and a draft of this README.
+We used an AI to help us understand many of the concepts in this project and to search for resources about them.
 
 ## Contributions
 
 - **ottouije:** parsing (numbers part), simple strategy, bench_part, bonus_part(checker)
-- **cfaris:** parsing (flgas part), operations, medium and complex strategiesgit@vogsphere.1337.ma:vogsphere/intra-uuid-24ca8c94-20d4-48cd-80df-2661a96476a5-7865096-ottouijegit@vogsphere.1337.ma:vogsphere/intra-uuid-24ca8c94-20d4-48cd-80df-2661a96476a5-7865096-ottouije
+- **cfaris:** parsing (flgas part), operations, medium and complex strategie

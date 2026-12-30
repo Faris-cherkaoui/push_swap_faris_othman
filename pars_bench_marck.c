@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pars_bench_marck.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:49:31 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/29 18:43:57 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:43:57 by cfaris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,38 +25,38 @@ static int	find_strategy(char *arg)
 	return (-1);
 }
 
-static int	read_flag(char *arg, int *strategy, int *bench)
+static int	read_flag(char *arg, t_args *args)
 {
 	int	s;
 
 	if (ft_strcmp(arg, "--bench") == 0)
 	{
-		if (*bench != 0)
+		if (args->bench != 0)
 			return (0);
-		*bench = 1;
+		args->bench = 1;
 		return (1);
 	}
 	s = find_strategy(arg);
-	if (s == -1 || *strategy != -1)
+	if (s == -1 || args->strategy != -1)
 		return (0);
-	*strategy = s;
+	args->strategy = s;
 	return (1);
 }
 
-int	parse_flags(int ac, char **av, int *strategy, int *bench)
+int	parse_flags(int ac, char **av, t_args *args)
 {
 	int	i;
 
-	*strategy = -1;
-	*bench = 0;
+	args->strategy = -1;
+	args->bench = 0;
 	i = 1;
 	while (i < ac && av[i][0] == '-' && av[i][1] == '-')
 	{
-		if (read_flag(av[i], strategy, bench) == 0)
+		if (read_flag(av[i], args) == 0)
 			return (-1);
 		i++;
 	}
-	if (*strategy == -1)
-		*strategy = ADAPTIVE;
+	if (args->strategy == -1)
+		args->strategy = ADAPTIVE;
 	return (i);
 }

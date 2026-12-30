@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: cfaris <cfaris@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/29 16:28:48 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/29 16:28:48 by cfaris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 	else if (mode == MEDIUM)
 		medium_algo(a, b, bench);
 	else
-		radix_sort(a, b, bench);
+		complex_algo(a, b, bench);
 }
 
 static int	*parsing(int ac, char **av, t_args *args, int *size)
@@ -42,7 +42,7 @@ static int	*parsing(int ac, char **av, t_args *args, int *size)
 	int	*arr;
 
 	start = 0;
-	start = parse_flags(ac, av, &args->strategy, &args->bench);
+	start = parse_flags(ac, av, args);
 	if (start == -1)
 		return (NULL);
 	arr = get_numbers(ac, av, size, start);
@@ -60,7 +60,7 @@ static void	sort(t_args *args, t_stack *a, t_stack *b)
 {
 	t_bench	bench;
 
-	init_bench(&bench, args->bench, args->strategy, compute_disorder(a));
+	init_bench(&bench, args, compute_disorder(a));
 	the_push(args, a, b, &bench);
 	print_bench(&bench);
 }
