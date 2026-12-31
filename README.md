@@ -114,6 +114,10 @@ A binary radix sort on the ranks. For each bit, from the least significant one, 
 
 **Why:** a nearly sorted list needs few moves with a simple method, while a very disordered one benefits from the better growth of radix sort.
 
+### Small inputs
+
+When there are 5 numbers or fewer, the adaptive mode always uses the simple strategy, whatever the disorder value (even 1). With so few elements, the medium and complex strategies bring no real benefit: the simple one is enough and usually needs fewer operations.
+
 ## Resources
 
 - [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation)

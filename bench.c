@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 15:18:16 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/30 17:26:35 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:52:05 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ void	init_bench(t_bench *bench, t_args *args, float dis)
 
 static void	print_count(char *name, int count)
 {
-	ft_putstr_fd(name, 2);
-	write(2, ": ", 2);
+	ft_putstr_fd(name);
+	write(1, ": ", 2);
 	ft_putnbr(count);
 }
 
@@ -61,39 +61,39 @@ static void	print_counts(t_bench *bench)
 	write(2, "\n", 1);
 }
 
-static void	print_strategy(t_bench *bench)
+static void	print_strategy(t_bench *bench, t_stack *a)
 {
 	if (bench->mode == SIMPLE)
-		ft_putstr_fd("[bench] strategy:  Simple / O(n^2)\n", 2);
+		ft_putstr_fd("[bench] strategy:  Simple / O(n^2)\n");
 	else if (bench->mode == MEDIUM)
-		ft_putstr_fd("[bench] strategy:  Medium / O(n√n)\n", 2);
+		ft_putstr_fd("[bench] strategy:  Medium / O(n√n)\n");
 	else if (bench->mode == COMPLEX)
-		ft_putstr_fd("[bench] strategy:  Complex / O(n log n)\n", 2);
+		ft_putstr_fd("[bench] strategy:  Complex / O(n log n)\n");
 	else if (bench->mode == ADAPTIVE)
 	{
-		if (bench->disorder <= 0.2)
-			ft_putstr_fd("[bench] strategy:  Adaptive / O(n^2)\n", 2);
+		if (bench->disorder <= 0.2 || a->size <= 5)
+			ft_putstr_fd("[bench] strategy:  Adaptive / O(n^2)\n");
 		else if (bench->disorder > 0.2 && bench->disorder <= 0.5)
-			ft_putstr_fd("[bench] strategy:  Adaptive / O(n√n)\n", 2);
+			ft_putstr_fd("[bench] strategy:  Adaptive / O(n√n)\n");
 		else
-			ft_putstr_fd("[bench] strategy:  Adaptive / O(n log n)\n", 2);
+			ft_putstr_fd("[bench] strategy:  Adaptive / O(n log n)\n");
 	}
 }
 
-void	print_bench(t_bench *bench)
+void	print_bench(t_bench *bench, t_stack *a)
 {
 	int	vn;
 
 	vn = bench->disorder * 10000;
 	if (bench->bench_sit == 0)
 		return ;
-	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putstr_fd("[bench] disorder: ");
 	ft_putnbr(vn / 100);
-	write(2, ".", 1);
+	write(1, ".", 1);
 	if (vn % 100 < 10)
 		ft_putnbr(0);
 	ft_putnbr(vn % 100);
-	write(2, "%\n", 2);
-	print_strategy(bench);
+	write(1, "%\n", 2);
+	print_strategy(bench, a);
 	print_counts(bench);
 }

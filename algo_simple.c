@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/29 14:16:43 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 18:03:07 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	find_rank(t_stack *a, int rank)
 	}
 	return (index);
 }
-
+size
 void	move(t_stack *a, int rank, t_bench *bench)
 {
 	int	index;

@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 16:15:01 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/30 17:27:25 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:51:03 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 # define INT_MIN -2147483648
 
 # include "get_next_line.h"
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -102,8 +101,8 @@ int					racine(int nb);
 void				sort_three(t_stack *a, t_bench *bench);
 void				complex_algo(t_stack *a, t_stack *b, t_bench *bench);
 void				ft_putnbr(int n);
-void				ft_putstr_fd(char *s, int fd);
-void				print_bench(t_bench *bench);
+void				ft_putstr_fd(char *s);
+void				print_bench(t_bench *bench, t_stack *a);
 void				init_bench(t_bench *bench, t_args *args, float dis);
 int					rrotate(t_stack *stack);
 int					push(t_stack *src, t_stack *dst);

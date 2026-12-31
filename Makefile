@@ -14,7 +14,7 @@ COMMON_SRCS = pars_bench_marck.c \
 			o_push.c \
 			o_rotate.c \
 			o_reverse_rotate.c \
-			ft_putstr_fd.c \
+			ft_putstr.c \
 			algo_simple.c \
 			algo_utils.c \
 			ft_putnbr.c

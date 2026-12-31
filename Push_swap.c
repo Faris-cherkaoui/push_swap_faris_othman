@@ -62,7 +62,7 @@ static void	sort(t_args *args, t_stack *a, t_stack *b)
 
 	init_bench(&bench, args, compute_disorder(a));
 	the_push(args, a, b, &bench);
-	print_bench(&bench);
+	print_bench(&bench, a);
 }
 
 int	main(int ac, char **av)
