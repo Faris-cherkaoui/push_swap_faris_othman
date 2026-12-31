@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 09:41:12 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/31 18:03:07 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 18:37:09 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int	find_rank(t_stack *a, int rank)
 	}
 	return (index);
 }
-size
+
 void	move(t_stack *a, int rank, t_bench *bench)
 {
 	int	index;
@@ -99,7 +99,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_bench *bench)
 	if (a->size == 3)
 		sort_three(a, bench);
 	else
-		swap(a);
+		op_swap(a, NULL, bench);
 	while (b->size > 0)
 		pa(a, b, bench);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cfaris <cfaris@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/24 18:47:36 by cfaris            #+#    #+#             */
-/*   Updated: 2026/12/29 16:28:48 by cfaris         ###   ########.fr       */
+/*   Created: 2026/12/31 18:18:54 by ottouije          #+#    #+#             */
+/*   Updated: 2026/12/31 18:25:28 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static void	the_push(t_args *args, t_stack *a, t_stack *b, t_bench *bench)
 	{
 		if (diso < 0.2)
 			mode = 1;
-		else if (diso < 0.5)
+		else if (diso >= 0.2 && diso <= 0.5)
 			mode = 2;
 		else
 			mode = 3;
