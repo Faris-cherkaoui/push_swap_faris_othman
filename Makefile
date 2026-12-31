@@ -47,7 +47,7 @@ bonus: $(BONUS_NAME)
 $(BONUS_NAME): $(OBJS_BONUS) $(OBJS_COMMON)
 	$(CC) $(CFLAGS) $(OBJS_COMMON) $(OBJS_BONUS) -o $(BONUS_NAME)
 
-%.o: %.c push_swap.h
+%.o: %.c push_swap.h get_next_line.h checker_bonus.h
 	$(CC) $(CFLAGS) -c $< -o $@
  
 clean:

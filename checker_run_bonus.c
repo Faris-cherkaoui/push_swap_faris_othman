@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 15:26:38 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/29 18:33:55 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:57:34 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@ int	run_checker(t_stack *a, t_stack *b)
 	char	*line;
 
 	line = get_next_line(0);
+	if (!line)
+		return (-1);
 	while (line)
 	{
 		if (line[ft_strlen(line) - 1] == '\n')

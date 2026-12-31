@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 18:18:27 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/31 18:18:29 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:55:19 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	ft_atoi(const char *nptr)
 		result = result * 10 + nptr[i] - '0';
 		i++;
 	}
-	return ((int)result * signe);
+	return ((int)(result * signe));
 }
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)

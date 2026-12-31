@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 18:17:59 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/31 18:18:20 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 21:16:38 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,18 +34,6 @@ int	count_num(int argc, char **argv, int start)
 	return (counter);
 }
 
-static int	nothing_infun(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i] == ' ')
-		i++;
-	if (str[i] == '\0')
-		return (1);
-	return (0);
-}
-
 char	*return_str(char *argv, int *i)
 {
 	int		start;
@@ -68,11 +56,11 @@ int	process_args(char *argv, int *arr, int *index)
 	char	*str;
 
 	i = 0;
-	if (nothing_infun(argv))
-		return (-1);
 	while (argv[i])
 	{
-		if (nothing_infun(argv))
+		while (argv[i] == ' ')
+			i++;
+		if (argv[i] == '\0')
 			break ;
 		str = return_str(argv, &i);
 		if (!str)
@@ -89,6 +77,24 @@ int	process_args(char *argv, int *arr, int *index)
 	return (0);
 }
 
+int	check_empty_args(char **argv, int start, int argc)
+{
+	int	i;
+	int	j;
+
+	i = start;
+	while (i < argc)
+	{
+		j = 0;
+		while (argv[i][j] == ' ')
+			j++;
+		if (argv[i][j] == '\0')
+			return (-1);
+		i++;
+	}
+	return (0);
+}
+
 int	*get_numbers(int argc, char **argv, int *size, int start)
 {
 	int	*arr;
@@ -97,6 +103,8 @@ int	*get_numbers(int argc, char **argv, int *size, int start)
 
 	*size = count_num(argc, argv, start);
 	if (*size == 0)
+		return (NULL);
+	if (check_empty_args(argv, start, argc) == -1)
 		return (NULL);
 	arr = malloc((*size) * sizeof(int));
 	if (!arr)

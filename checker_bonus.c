@@ -6,7 +6,7 @@
 /*   By: ottouije <ottouije@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 15:18:26 by ottouije          #+#    #+#             */
-/*   Updated: 2026/12/21 15:25:58 by ottouije         ###   ########.fr       */
+/*   Updated: 2026/12/31 20:49:33 by ottouije         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,10 @@ int	main(int argc, char **argv)
 	}
 	num = run_checker(&a, &b);
 	if (num == -1)
+	{
+		write(2, "Error\n", 6);
 		return (1);
+	}
 	free_all(&a);
 	free_all(&b);
 	return (0);
